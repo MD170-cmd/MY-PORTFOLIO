@@ -1,0 +1,37 @@
+/* OVERLAYS: CV viewer, message-sent popup, quick contact, side buttons */
+.modal{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:clamp(.6rem,4vh,2rem) clamp(.6rem,4vw,2rem);background:rgba(0,0,0,.82);animation:fade .3s var(--ease)}
+.modal[hidden]{display:none}
+.modal.fade{opacity:0;transition:opacity .5s}
+.modal-box{width:min(820px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--ink);color:#fff;border:2px solid #fff;border-radius:2px;animation:rise .5s var(--ease)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;padding:.9rem 1rem;border-bottom:1px solid rgba(255,255,255,.25)}
+.modal-head h2{margin:0;font-size:1.5rem}
+.mbtns{display:flex;flex-wrap:wrap;gap:.6rem}
+.mbtns .btn{min-height:44px;padding:.5rem 1rem;font-size:.95rem}
+.modal .btn.primary{border-color:var(--rose)}
+.modal .btn.ghost{border-color:#fff}
+.modal-body{overflow:auto;padding:1rem;-webkit-overflow-scrolling:touch}
+.modal-body img{width:100%;height:auto}
+.sent-box{width:min(520px,100%);padding:1.4rem 1.4rem 1.6rem;border-color:var(--rose)}
+#sentLog{margin:0;min-height:10.5em;font:400 clamp(.78rem,2.9vw,.92rem)/1.75 var(--mono);white-space:pre-wrap;color:#fff}
+#sentLog .ok{color:var(--rose)}
+#sentLog .code{background:var(--rose);color:var(--ink);padding:0 .4rem}
+.sent-done{margin-top:.8rem}
+.sent-done[hidden]{display:none}
+.sent-done h2{margin:0 0 .3rem;font-size:1.9rem}
+.sent-done p{margin-bottom:1.1rem}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+
+.toast{position:fixed;left:clamp(.8rem,3vw,1.6rem);bottom:clamp(.8rem,3vw,1.6rem);z-index:60;width:min(330px,calc(100vw - 6.2rem));padding:1.2rem;background:var(--ink);color:#fff;border:2px solid #fff;border-radius:2px;animation:rise .6s var(--ease)}
+.toast[hidden]{display:none}
+.toast p{margin-bottom:.9rem;padding-right:1.6rem;font-size:1rem;line-height:1.45}
+.toast .btn{min-height:44px;padding:.5rem 1.1rem}
+.toast .x{position:absolute;top:.25rem;right:.25rem;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#fff;cursor:pointer}
+.side{position:fixed;right:0;bottom:clamp(.8rem,3vw,1.6rem);z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:.7rem}
+.sidebtn{display:flex;align-items:center;gap:.55rem;min-height:48px;padding:.6rem 1rem;background:var(--rose);color:var(--ink);font-weight:700;text-decoration:none;border:2px solid var(--ink);border-right:0;border-radius:2px 0 0 2px;transform:translateX(calc(100% - 52px));transition:transform .4s var(--ease)}
+.sidebtn:hover,.sidebtn:focus-visible{transform:none}
+.totop{width:46px;height:46px;margin-right:.6rem;display:grid;place-items:center;background:var(--ink);color:#fff;border:2px solid #fff;border-radius:2px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,background .25s,color .25s}
+.totop.show{opacity:1;visibility:visible}
+.totop:hover{background:#fff;color:var(--ink)}
+@media(hover:none){.sidebtn{transform:none;margin-right:.6rem;border:2px solid var(--ink);border-radius:2px;padding:.6rem .8rem}.sidebtn span{display:none}}
+@media(max-width:560px){.toast{bottom:5.2rem;width:calc(100vw - 1.6rem)}}

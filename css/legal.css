@@ -1,0 +1,14 @@
+/* privacy, terms and 404 pages */
+body{background:#fff;color:var(--ink);padding:calc(var(--head) + 3rem) var(--pad) 4rem}
+.doc{max-width:760px;margin:0 auto}
+.doc h1{font:900 clamp(2.8rem,9vw,4.5rem)/.9 var(--display);text-transform:uppercase;letter-spacing:-.03em;margin-bottom:.6rem}
+.doc .when{margin-bottom:2rem;font-weight:700}
+.doc h2{font-size:1.5rem;margin:2.4rem 0 .6rem}
+.doc p,.doc li{max-width:70ch;margin-bottom:.9rem}
+.doc a{font-weight:700}
+.doc a.btn.primary{text-decoration:none}
+header.simple{position:fixed;inset:0 0 auto 0;height:var(--head);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:#fff;border-bottom:2px solid var(--ink);z-index:10}
+header.simple a{text-decoration:none;font-weight:500}
+header.simple a.logo{font:900 1.7rem/1 var(--display);letter-spacing:-.03em}
+.notfound{min-height:60vh;display:grid;align-content:center}
+.notfound .code{font:900 clamp(6rem,30vw,14rem)/.8 var(--display);color:var(--blue);margin-bottom:1rem}

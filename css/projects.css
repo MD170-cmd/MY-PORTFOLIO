@@ -1,9 +1,15 @@
-/* PROJECTS */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.4rem}
-.card{border:1px solid var(--line);border-radius:10px;padding:1.5rem;background:rgba(13,13,16,.8);transition:border-color .3s,box-shadow .3s,transform .15s;transform-style:preserve-3d}
-.card:hover{border-color:var(--rose);box-shadow:0 0 30px rgba(0,123,167,.45),inset 0 0 30px rgba(255,45,149,.06)}
-.card h3{font-size:1.3rem;margin-bottom:.3rem}
-.card p{color:var(--mut);font-size:.95rem;margin:.6rem 0 1rem}
-.badge{display:inline-block;font-size:.75rem;color:var(--rose);border:1px solid var(--rose);padding:.1rem .6rem;border-radius:3px;margin-bottom:.6rem}
-.stack{display:flex;flex-wrap:wrap;gap:.2rem .8rem;font-size:.8rem;color:var(--sky);margin-bottom:.4rem}
-.card a{color:var(--sky);font-weight:500}
+/* PROJECTS: cerulean field, two big rows */
+.proj{display:grid;grid-template-columns:3.2rem minmax(0,1fr) minmax(0,1.1fr);gap:1rem clamp(1rem,2.5vw,2rem);padding:2.2rem 0;border-top:2px solid #fff;transition:background .3s var(--ease),padding .3s var(--ease)}
+.proj:last-child{border-bottom:2px solid #fff}
+.proj:hover{background:var(--ink);padding-inline:1.2rem}
+.idx{font:900 2.8rem/.9 var(--display);color:#fff;transition:color .3s}
+.proj:hover .idx{color:var(--rose)}
+.proj h3{font-size:clamp(2rem,4.2vw,3.1rem);line-height:.95;margin-bottom:.8rem}
+.stack{font-size:.9rem;font-weight:700;letter-spacing:.02em}
+.textlink{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.2rem;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;transition:gap .25s var(--ease),color .2s}
+.textlink:hover{gap:.7rem}
+.proj:hover .textlink{color:var(--rose)}
+.js .proj{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease),background .3s var(--ease),padding .3s var(--ease)}
+.js .projs.in .proj{opacity:1;transform:none}
+.js .projs.in .proj:nth-child(2){transition-delay:.12s,.12s,0s,0s}
+@media(max-width:860px){.proj{grid-template-columns:2.4rem minmax(0,1fr)}.proj>div:last-child{grid-column:2}.idx{font-size:2.1rem}}

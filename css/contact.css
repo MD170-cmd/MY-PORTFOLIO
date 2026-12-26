@@ -1,19 +1,18 @@
-/* CONTACT */
-.cwrap{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem}
-.links{display:grid;gap:.8rem;align-content:start}
-.links a{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;transition:.25s;background:rgba(13,13,16,.7)}
-.links a:hover{border-color:var(--rose);transform:translateX(6px)}
-.links small{color:var(--mut);overflow-wrap:anywhere}
-form{display:grid;gap:.9rem}
-input,textarea{width:100%;padding:.8rem 1rem;background:#0d0d10;border:1px solid var(--line);border-radius:6px;color:var(--text);font:inherit;font-size:1rem}
-input:focus,textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 14px rgba(92,200,245,.3)}
-textarea{min-height:140px;resize:vertical}
-#msg{font-size:.92rem;min-height:1.4em}
-@media(max-width:860px){.cwrap{grid-template-columns:1fr}}
-
-/* hint so visitors know the boxes are clickable */
-.hint{color:var(--rose);font-size:.85rem;margin-bottom:.2rem}
-.links a{align-items:center}
-.links small{margin-left:auto;text-align:right}
-.links .go{flex:none;color:var(--rose);font-size:1.15rem;line-height:1;transition:transform .25s}
-.links a:hover .go,.links a:focus-visible .go{transform:translate(3px,-3px)}
+/* CONTACT: black field */
+.bigmail{display:inline-block;font:900 clamp(1.05rem,4.8vw,3rem)/1.05 var(--display);letter-spacing:-.02em;text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:.12em;text-underline-offset:.16em;overflow-wrap:anywhere;margin-bottom:2.6rem;transition:color .2s}
+.bigmail:hover{color:var(--rose)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2.4rem clamp(1.6rem,4vw,3.2rem);align-items:start}
+.hint{font-weight:500;margin-bottom:.8rem}
+.row{display:flex;align-items:center;gap:1rem;width:100%;min-height:58px;padding:1rem 0;background:none;color:#fff;border:0;border-top:1px solid rgba(255,255,255,.35);font:700 1.1rem var(--text);text-align:left;text-decoration:none;cursor:pointer;transition:padding .3s var(--ease),color .2s,background .3s}
+.links .row:last-child{border-bottom:1px solid rgba(255,255,255,.35)}
+.row small{margin-left:auto;font:400 .9rem var(--text);text-align:right;overflow-wrap:anywhere}
+.row:hover,.row:focus-visible{color:var(--rose);padding-left:.6rem}
+form label{display:block;margin-bottom:.1rem;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+form input[type="text"],form input[type="email"],form textarea{display:block;width:100%;margin-bottom:1.4rem;padding:.7rem 0;background:transparent;color:#fff;border:0;border-bottom:2px solid #fff;border-radius:0;font:400 1.1rem var(--text);transition:border-color .25s}
+form textarea{min-height:130px;resize:vertical;padding:.7rem .8rem;border:2px solid #fff}
+form input:focus,form textarea:focus{outline:none;border-color:var(--rose)}
+form input:focus-visible,form textarea:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#msg{min-height:1.5em;margin-top:.9rem;font-weight:500}
+#msg.err{color:var(--rose)}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}

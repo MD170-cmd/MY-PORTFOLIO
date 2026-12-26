@@ -2,39 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Mudassir Manzoor | Software Engineer</title>
-<meta name="description" content="Portfolio of Muhammad Mudassir Manzoor: software engineering student, web developer, AI enthusiast.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-<!-- CSS: one file per section. New section = new css file + one line here -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com; form-action https://api.web3forms.com; base-uri 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#007ba7">
+<title>Muhammad Mudassir Manzoor | Software Engineering Student, Lahore</title>
+<meta name="description" content="Portfolio of Muhammad Mudassir Manzoor, a software engineering student in Lahore. Web projects, skills, certificates and CV.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/intro.css">
 <link rel="stylesheet" href="css/hero.css">
 <link rel="stylesheet" href="css/about.css">
 <link rel="stylesheet" href="css/skills.css">
 <link rel="stylesheet" href="css/journey.css">
 <link rel="stylesheet" href="css/projects.css">
 <link rel="stylesheet" href="css/contact.css">
-<link rel="stylesheet" href="css/effects3d.css">
-<link rel="stylesheet" href="css/modals.css">
+<link rel="stylesheet" href="css/overlays.css">
+<noscript><link rel="stylesheet" href="css/nojs.css"></noscript>
+<script src="js/guard.js"></script>
 </head>
-<body>
+<body class="lock">
 
-<!-- INTRO (chip -> globe -> logo). Code is in js/loader.js, styles in css/base.css -->
-<div id="boot" aria-label="Loading">
-  <canvas id="introCv"></canvas>
-  <div id="introCap" class="mono">&gt; powering on...</div>
-  <button id="skipIntro" class="mono">Skip &rarr;</button>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+</defs></svg>
+
+<!-- INTRO: the name decodes from 8-bit ASCII (js/intro.js, css/intro.css) -->
+<div id="intro" role="presentation">
+  <div id="introLines" aria-hidden="true"></div>
+  <p id="introCap">Every letter is one byte of ASCII.</p>
+  <button id="skipIntro" type="button">Skip intro</button>
 </div>
-<noscript><style>#boot{display:none}</style></noscript>
-<div id="bar"></div><canvas id="bg"></canvas><div id="glow"></div>
 
-<!-- HEADER / NAV: to add a section, add one <li> here with href="#sectionid" -->
+<!-- HEADER: to add a section, add one link here and one <section> below -->
 <header id="top">
-  <a class="logo mono" href="#home">&lt;MMM<span>/</span>&gt;</a>
-  <button id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <a class="logo" href="#home" aria-label="Home">MMM<i>.</i></a>
+  <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   <nav id="menu" aria-label="Main">
     <ul>
       <li><a href="#home">Home</a></li>
@@ -43,181 +51,208 @@
       <li><a href="#journey">Journey</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><button class="navcv" data-cv>View CV</button></li>
+      <li><button class="navcv" type="button" data-cv>View CV</button></li>
     </ul>
   </nav>
 </header>
+<div id="progress" aria-hidden="true"></div>
 
 <main>
-<!-- ============ SECTION: HOME ============ -->
-<section id="home">
-  <div class="hero-text">
-    <p class="hi mono">Hello, I am</p>
-    <h1 id="name">Muhammad Mudassir Manzoor</h1>
-    <p class="type mono" id="typed"></p>
-    <p class="lead">Software engineering student in Lahore. I build web interfaces, work with databases, and use AI tools to build and debug faster.</p>
-    <div class="btns"><a class="btn p" href="#projects">See my projects</a><button class="btn" data-cv>View my CV</button><a class="btn" href="#contact">Send a message</a></div>
-  </div>
-  <div class="photo"><img src="picture.jpeg" alt="Portrait of Muhammad Mudassir Manzoor"></div>
-</section>
-
-<!-- ============ SECTION: ABOUT ============ -->
-<section id="about" class="rv">
-  <h2>About me</h2>
-  <div class="about-grid">
-    <div>
-      <p class="big">I like turning an idea into a website people can actually open and use.</p>
-      <p class="lead">I have a strong base in web development, software development and database management. I use modern AI tools and prompt engineering to speed up development, debug problems and improve code quality. My goal is to combine software engineering, digital marketing and AI-driven workflows to build modern, data-driven solutions.</p>
+<!-- ============ HOME ============ -->
+<section id="home" class="field blue">
+  <div class="grid hero">
+    <h1 class="hero-name"><span>Muhammad</span><span>Mudassir</span><span>Manzoor.</span></h1>
+    <figure class="portrait" data-r="hero">
+      <span class="block" aria-hidden="true"></span>
+      <img src="picture.jpeg" width="1202" height="1280" alt="Photo of Muhammad Mudassir Manzoor">
+    </figure>
+    <div class="hero-text" data-r="hero">
+      <p class="lead">Software engineering student in Lahore. I build websites and small full-stack apps with HTML, CSS, JavaScript, Node and PostgreSQL.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <button class="btn ghost" type="button" data-cv>View my CV</button>
+      </div>
     </div>
-    <div class="facts">
-      <div><b>Based in</b>Model Town, Lahore</div>
-      <div><b>Studying</b>BS Software Engineering, NCBA&amp;E</div>
-      <div><b>Speaks</b>Urdu, Punjabi, English</div>
+    <ul class="meta" data-r="hero">
+      <li>Lahore, Pakistan</li>
+      <li>BS Software Engineering, NCBA&amp;E</li>
+      <li>Intern, Assistant Registrar's office</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="field paper">
+  <div class="grid" data-r="rule">
+    <header class="sec-head"><span class="num">01</span><h2>About</h2></header>
+    <div class="sec-body">
+      <p class="statement" data-r="up">I study BS Software Engineering at NCBA&amp;E in Lahore. Since March 2026 I also work as an intern in the Assistant Registrar's office at the same college.</p>
+      <div class="prose" data-r="up">
+        <p>I build websites with HTML, CSS and JavaScript, and back ends with Node.js, Express and PostgreSQL. I also write C++, Python and Java.</p>
+        <p>I use AI tools and prompt engineering to write, test and debug code faster. I also do social media marketing.</p>
+      </div>
+      <dl class="facts" data-r="up">
+        <div><dt>Based in</dt><dd>Model Town, Lahore</dd></div>
+        <div><dt>Studying</dt><dd>BS Software Engineering, NCBA&amp;E</dd></div>
+        <div><dt>Languages</dt><dd>Urdu (fluent), Punjabi (fluent), English (conversational)</dd></div>
+      </dl>
     </div>
   </div>
-  <div class="stats">
-    <div><strong data-count="5">0</strong><span>Certifications</span></div>
-    <div><strong data-count="2">0</strong><span>Projects built</span></div>
-    <div><strong data-count="6">0</strong><span>Programming languages</span></div>
-    <div><strong data-count="3">0</strong><span>Spoken languages</span></div>
-  </div>
-  <div class="pillars">
-    <div class="pillar"><h3>Web and software</h3><p>Responsive sites, databases and back ends with Node.js, Express and PostgreSQL.</p></div>
-    <div class="pillar"><h3>AI-assisted work</h3><p>Generative AI and prompt engineering to build faster and fix bugs sooner.</p></div>
-    <div class="pillar"><h3>Digital marketing</h3><p>Social media marketing and ad skills to help products reach people.</p></div>
-  </div>
 </section>
 
-<!-- ============ SECTION: SKILLS ============ -->
-<section id="skills" class="rv">
-  <h2>Skills</h2>
-  <h3 class="sub">Programming and web</h3>
-  <div class="tags">
-    <span class="tag">Software Development</span><span class="tag">Python</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">PostgreSQL</span><span class="tag">Generative AI</span><span class="tag">Prompt Engineering</span>
-  </div>
-  <h3 class="sub">Work skills</h3>
-  <div class="tags">
-    <span class="tag">Social Media Marketing</span><span class="tag">Word / Excel / PowerPoint</span><span class="tag">Project Management</span><span class="tag">Data Analysis &amp; Reporting</span><span class="tag">Communication</span><span class="tag">Record &amp; Data Handling</span><span class="tag">Problem Solving</span><span class="tag">Time Management</span><span class="tag">Research</span><span class="tag">Content Creation</span>
-  </div>
-  <h3 class="sub">Certifications</h3>
-  <div class="certbox">
-  <div class="certs">
-    <div class="cert"><span class="by mono">Issued by IBM</span><h4>Computer Networks and Network Security</h4></div>
-    <div class="cert"><span class="by mono">Issued by Meta</span><h4>Programming in Python</h4></div>
-    <div class="cert"><span class="by mono">Issued by Meta</span><h4>Intro to Front-End Development</h4></div>
-    <div class="cert"><span class="by mono">Issued by AMII</span><h4>Generative AI Essentials</h4></div>
-    <div class="cert"><span class="by mono">Issued by Ideoversity</span><h4>Social Media Marketing</h4></div>
-  </div>
-  </div>
-</section>
-
-<!-- ============ SECTION: JOURNEY ============ -->
-<section id="journey" class="rv">
-  <h2>Journey</h2>
-  <div class="tl">
-    <div><span class="d mono">Mar 2026 - now</span><h3>Assistant Registrar (Intern)</h3><p>National College of Business Administration &amp; Economics, Lahore</p></div>
-    <div><span class="d mono">Jan 2025 - now</span><h3>BS Software Engineering</h3><p>National College of Business Administration &amp; Economics</p></div>
-    <div><span class="d mono">Earlier</span><h3>Intermediate</h3><p>Jinnah Islamia College</p></div>
-    <div><span class="d mono">Earlier</span><h3>Matric</h3><p>The Knowledge School</p></div>
-  </div>
-</section>
-
-<!-- ============ SECTION: PROJECTS ============ -->
-<section id="projects" class="rv">
-  <h2>Projects</h2>
-  <div class="grid">
-    <article class="card">
-      <span class="badge mono">University project</span>
-      <h3>Gym Website</h3>
-      <div class="stack mono"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-      <p>A gym website built as a university project, using HTML, CSS and JavaScript.</p>
-      <a href="https://github.com/MD170-cmd/assignment.website.git" target="_blank" rel="noopener">View code on GitHub</a>
-    </article>
-    <article class="card">
-      <span class="badge mono">Runs locally</span>
-      <h3>Food Ordering Website</h3>
-      <div class="stack mono"><span>HTML</span><span>CSS</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span></div>
-      <p>A responsive full-stack food ordering website with categorised menus, built with HTML, CSS, Node.js, Express.js and PostgreSQL.</p>
-    </article>
-    <!-- To add a project: copy one <article class="card"> block above -->
-  </div>
-</section>
-
-<!-- ============ SECTION: CONTACT ============ -->
-<section id="contact" class="rv">
-  <h2>Contact</h2>
-  <div class="cwrap">
-    <div class="links">
-      <p class="hint mono">// click any box to open my profile</p>
-      <a href="mailto:mudassirmanzoor170@gmail.com" title="Click to send me an email"><span>Email</span><small>mudassirmanzoor170@gmail.com</small><b class="go" aria-hidden="true">&#8599;</b></a>
-      <a href="https://www.linkedin.com/in/muhammad-mudassir-manzoor-46174b377" target="_blank" rel="noopener" title="Click to open my LinkedIn profile"><span>LinkedIn</span><small>Muhammad Mudassir Manzoor</small><b class="go" aria-hidden="true">&#8599;</b></a>
-      <a href="https://github.com/MD170-cmd" target="_blank" rel="noopener" title="Click to open my GitHub profile"><span>GitHub</span><small>MD170-cmd</small><b class="go" aria-hidden="true">&#8599;</b></a>
-      <a href="https://www.instagram.com/mudassirx_x" target="_blank" rel="noopener" title="Click to open my Instagram profile"><span>Instagram</span><small>@mudassirx_x</small><b class="go" aria-hidden="true">&#8599;</b></a>
-      <a href="Mudassir_CV.pdf" data-cv title="Click to view my CV"><span>My CV</span><small>View or download</small><b class="go" aria-hidden="true">&#8599;</b></a>
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="field ink">
+  <div class="grid" data-r="rule">
+    <header class="sec-head"><span class="num">02</span><h2>Skills</h2></header>
+    <div class="sec-body cols">
+      <div data-r="up">
+        <h3>Code and web</h3>
+        <ul>
+          <li>Python</li><li>C++</li><li>Java</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Express.js</li><li>PostgreSQL</li><li>Generative AI</li><li>Prompt engineering</li>
+        </ul>
+      </div>
+      <div data-r="up">
+        <h3>Work</h3>
+        <ul>
+          <li>Software development</li><li>Social media marketing</li><li>Word / Excel / PowerPoint</li><li>Project management</li><li>Data analysis and reporting</li><li>Communication</li><li>Record and data handling</li><li>Problem solving</li><li>Time management</li><li>Research</li><li>Content creation</li>
+        </ul>
+      </div>
+      <div data-r="up">
+        <h3>Certificates</h3>
+        <ul class="certs">
+          <li><span>IBM</span>Computer Networks and Network Security</li>
+          <li><span>Meta</span>Programming in Python</li>
+          <li><span>Meta</span>Intro to Front-End Development</li>
+          <li><span>AMII</span>Generative AI Essentials</li>
+          <li><span>Ideoversity</span>Social Media Marketing</li>
+        </ul>
+      </div>
     </div>
-    <form id="cf">
-      <input type="hidden" name="access_key" value="cfe9bfe2-49f2-494a-b777-a3e72b4640c5">
-      <input type="hidden" name="subject" value="New message from your portfolio">
-      <input name="name" placeholder="Your name" required aria-label="Your name">
-      <input type="email" name="email" placeholder="Your email" required aria-label="Your email">
-      <textarea name="message" placeholder="Your message" required aria-label="Your message"></textarea>
-      <button class="btn p" type="submit">Send message</button>
-      <div id="msg" role="status"></div>
-    </form>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section id="journey" class="field paper">
+  <div class="grid" data-r="rule">
+    <header class="sec-head"><span class="num">03</span><h2>Journey</h2></header>
+    <ol class="sec-body rows" data-r="rows">
+      <li><p class="when">Mar 2026 to now</p><div><h3>Assistant Registrar (Intern)</h3><p>National College of Business Administration &amp; Economics, Lahore</p></div></li>
+      <li><p class="when">Jan 2025 to now</p><div><h3>BS Software Engineering</h3><p>National College of Business Administration &amp; Economics</p></div></li>
+      <li><p class="when">Before that</p><div><h3>Intermediate</h3><p>Jinnah Islamia College</p></div></li>
+      <li><p class="when">Before that</p><div><h3>Matric</h3><p>The Knowledge School</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="field blue">
+  <div class="grid" data-r="rule">
+    <header class="sec-head"><span class="num">04</span><h2>Projects</h2></header>
+    <div class="sec-body projs" data-r="rows">
+      <article class="proj">
+        <span class="idx" aria-hidden="true">A</span>
+        <div>
+          <h3>Gym Website</h3>
+          <p class="stack">University project. HTML, CSS, JavaScript.</p>
+        </div>
+        <div>
+          <p>A gym website I built as a university project, using HTML, CSS and JavaScript.</p>
+          <a class="textlink" href="https://github.com/MD170-cmd/assignment.website.git" target="_blank" rel="noopener noreferrer">View the code on GitHub <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </article>
+      <article class="proj">
+        <span class="idx" aria-hidden="true">B</span>
+        <div>
+          <h3>Food Ordering Website</h3>
+          <p class="stack">HTML, CSS, Node.js, Express.js, PostgreSQL.</p>
+        </div>
+        <div>
+          <p>A responsive full-stack food ordering website with categorized menus. It runs on my own computer (localhost), so there is no public link.</p>
+        </div>
+      </article>
+    </div>
+    <!-- To add a project: copy one <article class="proj"> block and change the letter -->
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="field ink">
+  <div class="grid" data-r="rule">
+    <header class="sec-head"><span class="num">05</span><h2>Contact</h2></header>
+    <div class="sec-body">
+      <a class="bigmail" href="#contact" data-mail data-r="up"><span data-mail-text>Send an email</span></a>
+      <div class="contact-grid">
+        <div class="links" data-r="up">
+          <p class="hint">Click a row to open that profile.</p>
+          <a class="row" href="https://www.linkedin.com/in/muhammad-mudassir-manzoor-46174b377" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>Muhammad Mudassir Manzoor</small><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a class="row" href="https://github.com/MD170-cmd" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>MD170-cmd</small><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a class="row" href="https://www.instagram.com/mudassirx_x" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@mudassirx_x</small><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <button class="row" type="button" data-cv><span>My CV</span><small>View or download</small><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg></button>
+        </div>
+        <form id="cf" data-r="up" novalidate autocomplete="on">
+          <input type="hidden" name="access_key" value="cfe9bfe2-49f2-494a-b777-a3e72b4640c5">
+          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" required>
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" maxlength="2000" rows="5" required></textarea>
+          <button class="btn primary" type="submit">Send message</button>
+          <p id="msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
   </div>
 </section>
 </main>
 
-<footer class="mono">&copy; 2026 Muhammad Mudassir Manzoor</footer>
+<footer>
+  <p>&copy; 2026 Muhammad Mudassir Manzoor</p>
+  <p><a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></p>
+</footer>
 
-<!-- CV POPUP -->
-<div class="modal" id="cvModal" hidden role="dialog" aria-modal="true" aria-label="My CV">
+<!-- CV viewer -->
+<div class="modal" id="cvModal" hidden role="dialog" aria-modal="true" aria-labelledby="cvTitle">
   <div class="modal-box">
-    <div class="modal-head"><h3>My CV</h3><div class="mbtns"><a class="btn p" href="Mudassir_CV.pdf" download>Download PDF</a><button class="btn" data-close>Close</button></div></div>
-    <div class="modal-body"><img src="cv.png" alt="CV of Muhammad Mudassir Manzoor" loading="lazy"></div>
+    <div class="modal-head">
+      <h2 id="cvTitle">My CV</h2>
+      <div class="mbtns">
+        <a class="btn primary" href="Mudassir_CV.pdf" download>Download PDF <svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg></a>
+        <button class="btn ghost" type="button" data-close>Close</button>
+      </div>
+    </div>
+    <div class="modal-body"><img src="cv.png" width="1075" height="1521" alt="CV of Muhammad Mudassir Manzoor" loading="lazy"></div>
   </div>
 </div>
 
-<!-- MESSAGE SENT POPUP (terminal style, filled by js/form.js) -->
-<div class="modal" id="sentModal" hidden role="dialog" aria-modal="true" aria-label="Message sent">
+<!-- Message sent -->
+<div class="modal" id="sentModal" hidden role="dialog" aria-modal="true" aria-labelledby="sentTitle">
   <div class="modal-box sent-box">
-    <div class="sent-top mono"><i></i><i></i><i></i><span>contact.sh</span></div>
-    <div class="sent-body">
-      <pre class="mono" id="sentLog" aria-live="polite"></pre>
-      <div class="sent-done" id="sentDone" hidden>
-        <svg viewBox="0 0 52 52" width="64" height="64" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="var(--sky)" stroke-width="2.5"/><path d="M14 27l8 8 16-17" fill="none" stroke="var(--rose)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="tick"/></svg>
-        <h3 id="sentTitle">Message sent!</h3>
-        <p>Thank you for reaching out. I will reply to your email soon.</p>
-        <button class="btn p" data-close-sent>Close</button>
-      </div>
+    <pre id="sentLog" aria-live="polite"></pre>
+    <div class="sent-done" id="sentDone" hidden>
+      <h2 id="sentTitle">Message sent</h2>
+      <p>Thank you for writing. I will reply to your email.</p>
+      <button class="btn primary" type="button" data-close-sent>Close</button>
     </div>
   </div>
 </div>
 
-<!-- SIDE BUTTONS -->
-<div class="side">
-  <a class="sidebtn" href="mailto:mudassirmanzoor170@gmail.com" aria-label="Email me"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email me</span></a>
-  <button class="totop" id="toTop" aria-label="Back to top">&uarr;</button>
-</div>
-
-<!-- WELCOME POPUP -->
+<!-- Quick contact -->
 <div class="toast" id="toast" hidden role="status">
-  <button class="x" id="toastX" aria-label="Close">&times;</button>
-  <p><b>Looking for a project or a web developer?</b><br>Let&rsquo;s talk.</p>
-  <a class="btn p" href="mailto:mudassirmanzoor170@gmail.com">Email me</a>
+  <button class="x" id="toastX" type="button" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <p><b>Looking for a project or a web developer?</b><br>Let's talk.</p>
+  <a class="btn primary" href="#contact" data-mail>Email me</a>
+</div>
+<div class="side">
+  <a class="sidebtn" href="#contact" data-mail aria-label="Email me"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>Email me</span></a>
+  <button class="totop" id="toTop" type="button" aria-label="Back to top"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></button>
 </div>
 
-<!-- JS: one file per job -->
-<script src="js/loader.js"></script>
-<script src="js/typing.js"></script>
+<script src="js/intro.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/reveal.js"></script>
-<script src="js/background.js"></script>
-<script src="js/counters.js"></script>
-<script src="js/3d.js"></script>
-<script src="js/scrollfx.js"></script>
-<script src="js/modal.js"></script>
-<script src="js/floating.js"></script>
-<script src="js/form.js"></script>
+<script src="js/overlays.js"></script>
+<script src="js/contact.js"></script>
 </body>
 </html>
